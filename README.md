@@ -1,10 +1,10 @@
-# Maximal restricted sections of the cross-polytope and their stability
+# Maximal Hyperplane Sections of the Cross-Polytope and Quadratic Stability
 
 **Zhaoli Wang** (Southeast University) and **Lingbo Wang** (Nanjing Forestry University)
 
 [Research draft v0.1 (PDF)](paper/manuscript.pdf) · [LaTeX source](paper/manuscript.tex)
 
-The manuscript studies central hyperplane sections of the cross-polytope that contain the barycenter of a prescribed facet. It addresses [Conjecture 5.2 of Brazitikos and Pandis](https://arxiv.org/abs/2606.07163), describes the maximizing directions, and gives a dimension-independent quadratic stability estimate for dimensions at least six. This version is a research draft for public review and has not undergone journal peer review.
+The manuscript studies central hyperplane sections of the cross-polytope (the ℓ₁ unit ball) that contain the barycenter of a prescribed facet. It addresses the [Brazitikos–Pandis Conjecture 5.2](https://arxiv.org/abs/2606.07163), describes the maximizing directions, and gives a dimension-independent quadratic stability estimate for dimensions at least six. This version is a research draft for public review and has not undergone journal peer review.
 
 The manuscript's **AI Declaration** describes how OpenAI GPT-6.2 Sol and GPT-6.1 Sol contributed to key arguments in both proofs, the exact symbolic checks, the Lean formalization, and the manuscript. A complete independent human verification of the proofs has yet to be documented.
 
