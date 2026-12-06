@@ -1,0 +1,8 @@
+lean/.lake/
+lean/lake-manifest.json
+__pycache__/
+*.pyc
+symbolic/*_coefficients.txt
+paper/*.aux
+paper/*.log
+paper/*.out

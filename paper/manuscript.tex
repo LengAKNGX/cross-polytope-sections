@@ -1,0 +1,1489 @@
+\documentclass[12pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\vol}{vol}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\M}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\va}{\vec a}
+\newcommand{\vb}{\vec b}
+\newcommand{\vc}{\vec c}
+\newcommand{\vv}{\vec v}
+\newcommand{\vx}{\vec x}
+\allowdisplaybreaks[1]
+\emergencystretch=2em
+
+\title[Maximal restricted sections of the cross-polytope]
+{Maximal restricted sections of the cross-polytope and their stability}
+\author{Zhaoli Wang}
+\address{Southeast University, Nanjing, China}
+\email{zliwang@seu.edu.cn}
+\author{Lingbo Wang}
+\address{Nanjing Forestry University, Nanjing, China}
+\email{wlb1041@163.com}
+\hypersetup{pdfauthor={Zhaoli Wang and Lingbo Wang}}
+\subjclass[2020]{Primary 52A40; Secondary 52B11, 26D15}
+\keywords{Cross-polytope, hyperplane section, extremizer, quantitative stability}
+
+\begin{document}
+\begin{abstract}
+We determine the maximal volume of a central hyperplane section of the
+cross-polytope subject to the condition that the hyperplane contains the
+barycenter of a prescribed facet. This proves a conjecture of
+Brazitikos and Pandis. The maximizing directions change at dimension six,
+and we characterize all equality cases. In dimensions at least six,
+the deficit in normalized section volume bounds the squared Euclidean
+distance from the unit normal to the set of maximizing normals, with an
+explicit constant independent of dimension.
+\end{abstract}
+\maketitle
+\begin{center}
+\small Research draft for public review, v0.1, 6 December 2026\\
+\textcopyright\ 2026 Zhaoli Wang and Lingbo Wang. All rights reserved.
+\end{center}
+
+\section{Introduction}
+
+How large a section of a convex body can be depends both on the body and
+on the class of allowed hyperplanes. Consider the cross-polytope
+\[
+ B_1^n=\{\vx\in\R^n:\textstyle\sum_{i=1}^n|x_i|\le 1\}.
+\]
+The facet with vertices \(\vec e_1,\ldots,\vec e_n\) has barycenter
+\(\vec c_n=(1,\ldots,1)/n\). A central hyperplane with unit normal \(\va\)
+contains \(\vec c_n\) precisely when the coordinates of \(\va\) sum to
+zero. Thus one extra geometric requirement gives an elementary linear
+constraint on the normal. All facets are equivalent under the
+symmetries of \(B_1^n\).
+
+The study of extremal sections of \(\ell_p\)-balls includes the
+section comparison results of Meyer and Pajor \cite{MP} and
+Koldobsky's Fourier approach to central sections \cite{Koldobsky}.
+For a broader account of extremal sections and projections, see
+Nayar and Tkocz \cite{NT}. In the cross-polytope, the unconstrained
+maximum is attained by the coordinate hyperplanes. One can already
+see this from the integral in \eqref{eq:kernel}: for a unit normal
+\(\va\), the product in the denominator is at least \(1+t^2\),
+and equality for \(t>0\) requires that only one \(a_i\) be nonzero.
+The coordinate normals do not satisfy the zero-sum condition.
+
+Brazitikos and Pandis determined the minimum volume under the
+facet-barycenter constraint and conjectured the maximizing
+configurations \cite[Theorem~5.1 and Conjecture~5.2]{BP}.
+The conjecture compares directions of two different types. A direction
+with two nonzero coordinates of opposite signs leaves \(n-2\) coordinate
+axes in the section. The other direction distinguishes one axis and
+treats the remaining coordinates symmetrically. The first type maximizes
+volume through dimension five. The second takes over at dimension six.
+Our first theorem proves this assertion and determines all maximizing
+normals.
+
+The two candidate families also occur in a related problem under the
+same zero-sum and unit-norm constraints. In his proof of the
+Holevo--Utkin conjecture, Zhang \cite{Zhang} compares these directions
+for power sums of the coordinates. In the section problem the
+objective involves a product inside an integral. The two candidates
+are incomparable by majorization of their coordinate squares when
+\(n\ge3\). The largest squared coordinate of the one-exceptional
+normal is \((n-1)/n>1/2\), whereas the sum of the two largest
+squares is \(1\) for the two-coordinate normal and less than \(1\)
+for the one-exceptional normal. In particular, an ordering of the
+two squared vectors by majorization cannot decide the endpoint
+comparison.
+
+We work with the normalized volume
+\[
+ \begin{gathered}
+ \M_n=\{\va\in\R^n:\textstyle\sum_i a_i=0,\ \|\va\|_2=1\},\\
+ I_n(\va)=\frac{\pi(n-1)!}{2^n}\vol_{n-1}(B_1^n\cap\va^\perp)
+ \quad(\va\in\M_n).
+ \end{gathered}
+\]
+Write
+\[
+ \vv_n^*=\frac{(1,\ldots,1,-(n-1))}{\sqrt{n(n-1)}}.
+\]
+
+\begin{theorem}[Maximum and equality cases]\label{thm:maximum}
+For each \(n\ge2\), the maximum \(\Sigma_n\) of \(I_n\) on \(\M_n\) is
+\[
+ \Sigma_n=
+ \begin{cases}
+ \dfrac{\pi}{2\sqrt2},&2\le n\le5,\\[4pt]
+ \displaystyle\sqrt{n(n-1)}
+ \int_0^\infty
+ \frac{\dd t}{(1+t^2)^{n-1}(1+(n-1)^2t^2)},&n\ge6.
+ \end{cases}
+\]
+For \(2\le n\le5\), the maximizing normals are precisely
+\((\vec e_i-\vec e_j)/\sqrt2\), where \(i\ne j\). For \(n\ge6\), they
+are precisely the coordinate permutations of \(\vv_n^*\) and their
+negatives.
+\end{theorem}
+
+For \(n\ge6\), let \(\E_n\) be the finite set of maximizing normals in
+Theorem~\ref{thm:maximum}, and set
+\[
+ \delta_n(\va)=\Sigma_n-I_n(\va),\qquad
+ \dist(\va,\E_n)=\min_{\vv\in\E_n}\|\va-\vv\|_2.
+\]
+Chasapis, Nayar and Tkocz \cite[Theorem~2]{CNT} proved
+dimension-independent stability estimates for the known extremal
+hyperplane sections of \(\ell_p\)-balls, including maximal central
+sections of \(B_1^n\) at the coordinate normals. For the regular
+simplex, Myroshnychenko, Tang, Tatarko and Tkocz \cite[Theorem~1]{MTTT}
+proved dimension-independent stability for Webb's maximal central
+section. There the standard embedding also gives a zero-sum
+condition on the normal, and the maximizing directions are
+two-coordinate normals in every dimension. The deficit in their
+normalization controls the Euclidean distance linearly. For the
+restricted cross-polytope, the maximizing directions for \(n\ge6\)
+have one exceptional coordinate, and the local expansion in
+Proposition~\ref{prop:local} shows that the natural power of the
+distance is two.
+
+\begin{theorem}[Uniform quadratic stability]\label{thm:stability}
+For every \(n\ge6\) and every \(\va\in\M_n\),
+\[
+ \delta_n(\va)\ge \frac{1}{519200\ee}\dist(\va,\E_n)^2.
+\]
+\end{theorem}
+
+The proof starts from a product integral for the section volume. Its
+supporting inequality produces a diagonal quadratic form on the
+zero-sum hyperplane. At a maximum, a repeated largest weight forces
+the two-coordinate configuration. A unique largest weight forces
+one exceptional sign, and a normalized two-coordinate variation
+reduces the remaining possibilities to a one-parameter family.
+
+For stability, we first derive a quantitative gap between the largest
+weight and the others at a near-maximizer. This controls how far the
+normal moves in the first reduction. We then maximize at a fixed
+exceptional coordinate, keeping the distance to the aligned maximizing
+normal unchanged.
+
+The remaining comparison on the parameter interval uses integral
+estimates in dimensions at least eleven and exact polynomial identities
+in the remaining finite range. The finite checks and their inputs are
+specified in Appendix~\ref{sec:certificates}.
+
+\subsection*{AI Declaration}
+Generative AI was used to help develop and check intermediate arguments,
+prepare exact symbolic checks and Lean formalizations, and draft the
+manuscript. The models used were OpenAI GPT-6.2 Sol and GPT-6.1 Sol.
+
+\section{The integral and its supporting inequality}\label{sec:support}
+
+Koldobsky's Fourier representation for central sections
+\cite{Koldobsky} gives, in the cross-polytope case, the product
+formula recorded by Brazitikos and Pandis \cite[eq.~(2.3)]{BP}.
+With our normalization it reads
+\begin{equation}\label{eq:kernel}
+ I_n(\va)=\int_0^\infty K_{\va}(t)\dd t,\qquad
+ K_{\va}(t)=\prod_{i=1}^n(1+a_i^2t^2)^{-1}.
+\end{equation}
+The geometric formula also holds for unit normals with nonzero
+coordinate sum. We use the integral to extend \(I_n\) to all nonzero vectors in
+\(\R^n\). On the unit sphere, expansion of the denominator in
+\eqref{eq:kernel} gives \(K_{\va}(t)\le(1+t^2)^{-1}\). Dominated
+convergence gives continuity on \(\M_n\), and compactness gives existence
+of a maximum. Permutations and overall sign changes preserve both
+\(\M_n\) and \(I_n\).
+
+For \(\va\in\M_n\) and \(\vx\in\R^n\), define
+\[
+ w_{\va,i}=-\int_0^\infty\frac{t^2 K_{\va}(t)}{1+a_i^2t^2}\dd t,
+ \qquad Q_{\va}(\vx)=\sum_i w_{\va,i}x_i^2.
+\]
+Every \(\va\in\M_n\) has two nonzero coordinates, so
+\(t^2K_{\va}(t)=O(t^{-2})\) at infinity. This also proves finiteness of the
+weights at zero coordinates.
+
+\begin{lemma}[Strict product support]\label{lem:strict-support}
+Let \(r_1,\ldots,r_n>0\). Then
+\[
+ (\textstyle\prod_i r_i)^{-1}\ge 1-\sum_i(r_i-1),
+\]
+with equality precisely when \(r_i=1\) for all \(i\). Consequently,
+for any \(\va,\vb\in\M_n\),
+\begin{equation}\label{eq:strict-support}
+ I_n(\vb)-I_n(\va)\ge Q_{\va}(\vb)-Q_{\va}(\va),
+\end{equation}
+with equality precisely when \(b_i^2=a_i^2\) for all \(i\).
+\end{lemma}
+
+\begin{proof}
+The inequalities \(\log r_i\le r_i-1\) and \(\exp u\ge1+u\) give
+\[
+ \exp(-\textstyle\sum_i\log r_i)
+ \ge\exp(-\textstyle\sum_i(r_i-1))\ge1-\sum_i(r_i-1).
+\]
+The first inequality is strict if any \(r_i\ne1\).
+For \eqref{eq:strict-support}, put
+\(r_i(t)=(1+b_i^2t^2)/(1+a_i^2t^2)\), multiply by \(K_{\va}(t)\),
+and integrate. The resulting terms are integrable by the bounds
+on \(K_{\va}\) and the weights. If two corresponding squares differ,
+then the pointwise inequality is strict for every \(t>0\). The
+continuous nonnegative difference then has positive integral.
+If every pair of squares agrees, the two kernels agree and the
+quadratic-form difference is zero.
+\end{proof}
+
+\section{Reduction to one parameter}\label{sec:structure}
+
+We first record the facts about a diagonal quadratic form that will also
+be used in the stability proof. For a fixed real weight vector
+\(\vec w\), put \(Q_{\vec w}(\vx)=\sum_i w_i x_i^2\).
+Let \(\vb\in\M_n\) maximize \(Q_{\vec w}\), and let
+\(\lambda=Q_{\vec w}(\vb)\). On the linear subspace
+\(\sum_i x_i=0\), homogeneity gives \(Q_{\vec w}(\vx)\le
+\lambda\|\vx\|_2^2\). The coefficient of \(s\) in
+\(Q_{\vec w}(\vb+s(\vec e_i-\vec e_j))-\lambda
+\|\vb+s(\vec e_i-\vec e_j)\|_2^2\) must vanish, since the polynomial
+is nonpositive and vanishes at zero. Consequently
+\begin{equation}\label{eq:stationarity}
+ (w_i-\lambda)b_i=\kappa\qquad(1\le i\le n)
+\end{equation}
+for some \(\kappa\in\R\).
+
+More explicitly, the linear coefficient in the preceding polynomial is
+\(2[(w_i-\lambda)b_i-(w_j-\lambda)b_j]\). If it were nonzero, the
+linear term would dominate the quadratic term for sufficiently small
+\(s\) of the appropriate sign. We shall also need the bilinear
+consequence of \eqref{eq:stationarity}. For a zero-sum vector
+\(\vec y\),
+\begin{equation}\label{eq:cross-term}
+ \sum_{i=1}^n(w_i-\lambda)b_i y_i=\kappa\sum_{i=1}^n y_i=0 .
+\end{equation}
+Thus on the zero-sum subspace the form
+\(\lambda\|\vx\|_2^2-Q_{\vec w}(\vx)\) is unchanged by adding any
+multiple of \(\vb\). This will allow us to remove the coordinate
+where the diagonal coefficient \(\lambda-w_k\) is negative.
+
+Suppose \(w_k\) is the unique largest weight, and set
+\(W_2=\max_{i\ne k}w_i\). Testing \((\vec e_k-\vec e_j)/\sqrt2\) for
+\(w_j=W_2\) gives
+\begin{equation}\label{eq:weightmargin}
+ W_2<\frac{w_k+W_2}{2}\le\lambda<w_k .
+\end{equation}
+The final strict inequality follows because at least two coordinates of
+\(\vb\) are nonzero. Equations \eqref{eq:stationarity} and
+\eqref{eq:weightmargin} imply \(\kappa\ne0\) and \(b_i b_k<0\) for all
+\(i\ne k\).
+
+Now let \(\va\) maximize \(I_n\). For any \(\vb\in\M_n\), the
+left side of \eqref{eq:strict-support} is nonpositive. Thus
+\(\va\) maximizes \(Q_{\va}\). If \(\vb\) is also a maximizer of
+\(Q_{\va}\), both sides of \eqref{eq:strict-support} must vanish.
+The equality condition in Lemma~\ref{lem:strict-support} gives
+\(b_i^2=a_i^2\) for all \(i\).
+If the largest weight occurs at distinct \(i,j\), then
+\((\vec e_i-\vec e_j)/\sqrt2\) attains the largest weight and thus maximizes
+\(Q_{\va}\). The equality of squares gives the two-coordinate
+configuration for \(\va\). When the largest weight is unique,
+\eqref{eq:weightmargin} shows that \(\va\) has full support and a
+single coordinate of the opposite sign.
+
+We next record the differentiability used for interior points.
+To justify differentiating \(I_n\), two
+nonzero coordinates stay bounded away from zero in a neighborhood.
+The first and second kernel derivatives are bounded in absolute value
+by \(tK_{\va}(t)\) and \(10t^2K_{\va}(t)\), respectively, and the
+kernel itself is bounded there by \((1+c_0^2t^2)^{-2}\) for some
+\(c_0>0\). These bounds give continuous derivatives up to order two.
+To see the bounds, set \(q_i(\va,t)=a_i t/(1+a_i^2t^2)\). Then
+\(|q_i(\va,t)|\le1/2\) and the derivatives of the kernel satisfy
+\begin{align*}
+ \partial_{a_i}K_{\va}(t)&=-2tq_i(\va,t)K_{\va}(t),\\
+ \partial_{a_i}^2 K_{\va}(t)&=
+ t^2\left(8q_i(\va,t)^2-\frac{2}{1+a_i^2t^2}\right)K_{\va}(t),\\
+ \partial_{a_i}\partial_{a_j}K_{\va}(t)
+ &=4t^2q_i(\va,t)q_j(\va,t)K_{\va}(t)\qquad(i\ne j).
+\end{align*}
+These estimates hold on an open neighborhood in \(\R^n\). They
+therefore justify ordinary differentiation before restricting to
+the two constraints.
+
+In particular, at any point \(\vc\) with at least two nonzero
+coordinates, the gradient is given by
+\[
+ \partial_{a_i}I_n(\vc)=-2G_{\vc}(c_i),
+ \qquad
+ G_{\vc}(\beta)=\int_0^\infty
+            \frac{\beta t^2K_{\vc}(t)}{1+\beta^2t^2}\dd t .
+\]
+Here \(\beta\) may be any real number. The integral at zero is zero
+because \(t^2K_{\vc}(t)\) is integrable.
+
+\begin{lemma}[Concavity of the stationarity function]\label{lem:profile}
+Let \(\vc=(c_1,\ldots,c_{n-1},-B)\in\M_n\) with \(c_i>0\)
+for \(i<n\). Set \(s=\max_{i<n}c_i\). For any \(\mu\in\R\),
+\(f_{\vc,\mu}(\beta)=G_{\vc}(\beta)+\mu\beta\) has strictly negative
+second derivative for \(0<\beta\le s\).
+\end{lemma}
+
+\begin{proof}
+Let \(s=\max_{i<n}c_i\). We show that \(f_{\vc,\mu}\) is strictly
+concave on \(0<\beta\le s\). For a compact parameter interval \([\beta_0,\beta_1]\subset(0,\infty)\),
+write \(\phi(\beta,t)=\beta t^2/(1+\beta^2t^2)\). The bounds
+\[
+ |\phi(\beta,t)|\le\beta_0^{-1},\qquad
+ |\partial_\beta\phi(\beta,t)|\le\beta_0^{-2},\qquad
+ |\partial_\beta^2\phi(\beta,t)|\le6\beta_0^{-3}
+\]
+follow from
+\[
+ \partial_\beta\phi(\beta,t)=\frac{t^2(1-\beta^2t^2)}
+                                  {(1+\beta^2t^2)^2},\qquad
+ \partial_\beta^2\phi(\beta,t)
+   =-\frac{2\beta t^4(3-\beta^2t^2)}{(1+\beta^2t^2)^3}.
+\]
+Multiplication by \(K_{\vc}(t)\) gives a common integrable bound.
+In particular \(f_{\vc,\mu}\) is \(C^2\) in the positive parameter,
+and the second derivative can be written as
+\[
+ \begin{gathered}
+ f_{\vc,\mu}''(\beta)=-2\beta
+ \int_0^\infty H_\beta(t)R_{\vc,\beta}(t)\dd t,
+ \\
+ H_\beta(t)=\frac{t^4(3-\beta^2t^2)}{(1+\beta^2t^2)^5},
+ \quad
+ R_{\vc,\beta}(t)=(1+\beta^2t^2)^2K_{\vc}(t).
+ \end{gathered}
+\]
+Choose \(j<n\) with \(c_j=s\). The two factors extracted from
+the kernel are the ones at positions \(j\) and \(n\):
+\[
+ R_{\vc,\beta}(t)=
+ \frac{1+\beta^2t^2}{1+B^2t^2}
+ \frac{1+\beta^2t^2}{1+s^2t^2}
+ \prod_{\substack{1\le i<n\\ i\ne j}}(1+c_i^2t^2)^{-1}.
+\]
+Each quotient here is nonincreasing since its denominator parameter
+is at least \(\beta\). Indeed, for \(c\ge\beta\), the derivative of
+\((1+\beta^2t^2)/(1+c^2t^2)\) is
+\(2t(\beta^2-c^2)/(1+c^2t^2)^2\). Hence
+\(0<R_{\vc,\beta}(t)\le R_{\vc,\beta}(0)=1\).
+Let \(t_\beta=\sqrt3/\beta\). For \(t\le t_\beta\) both
+\(H_\beta(t)\) and \(R_{\vc,\beta}(t)-R_{\vc,\beta}(t_\beta)\)
+are nonnegative. For \(t\ge t_\beta\) both are nonpositive.
+Consequently
+\[
+ \int_0^\infty H_\beta(t)R_{\vc,\beta}(t)\dd t
+ \ge R_{\vc,\beta}(t_\beta)\int_0^\infty H_\beta(t)\dd t .
+\] The remaining
+unweighted integral equals \(\pi/(64\beta^5)>0\), by
+\(\beta t=\tan\theta\) and the integrals of
+\(3\sin^4\theta\cos^4\theta-\sin^6\theta\cos^2\theta\)
+over \(0\le\theta\le\pi/2\). In detail, the two trigonometric
+integrals are \(3\pi/256\) and \(5\pi/256\), respectively.
+Their indicated linear combination is \(\pi/64\), and the
+rescaling from \(t\) yields the factor \(\beta^{-5}\).
+Since \(H_\beta\) is absolutely integrable and the comparison
+weight at the sign change is strictly positive, the weighted
+integral is also strictly positive. This proves strict concavity.
+\end{proof}
+
+\begin{lemma}[The multiplier and the integral]\label{lem:multiplier}
+For \(\va\in\M_n\), one has \(Q_{\va}(\va)=-I_n(\va)/2\).
+In particular, if \(\va\) maximizes \(I_n\), the multiplier
+\(\lambda\) in \eqref{eq:stationarity} for \(Q_{\va}\) is
+\(-I_n(\va)/2\).
+\end{lemma}
+
+\begin{proof}
+Logarithmic differentiation of the kernel gives
+\[
+ (tK_{\va}(t))'
+ =K_{\va}(t)-2\sum_i
+     \frac{a_i^2t^2K_{\va}(t)}{1+a_i^2t^2}.
+\]
+Integrate on \([0,R]\). The left side integrates to \(RK_{\va}(R)\),
+which tends to zero by \(0\le RK_{\va}(R)\le R/(1+R^2)\).
+The terms on the right are integrable. Taking the limit gives
+\(0=I_n(\va)+2Q_{\va}(\va)\).
+\end{proof}
+
+\begin{lemma}[The second maximizing configuration]\label{lem:maximum-pair}
+If a maximum of \(I_n\) has a unique largest weight, its normal
+is, after permutation and overall sign change, of the form
+\[
+ (r,\ldots,r,s,-((n-2)r+s)),\qquad 0<r\le s.
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:weightmargin} we may place the unique negative
+coordinate last and write it as \(-B\). The first \(n-1\)
+coordinates are positive. Since \(G_{\va}(a_i)=-a_iw_{\va,i}\),
+the stationary equations \eqref{eq:stationarity} say that
+\(f_{\va,\lambda}(a_i)=-\kappa\) for \(i<n\).
+On the positive range of these coordinates, the strictly negative
+second derivative in Lemma~\ref{lem:profile} gives at most two
+solutions at this level. Indeed, if three positive values occurred,
+the middle one would have a strictly larger function value than
+the interpolation between the outer two. If there is only one
+positive value, take \(s=r\). Otherwise write the values as \(r<s\).
+By Rolle's theorem and strict decrease of the derivative,
+\(f_{\va,\lambda}'(s)<0\). Lemma~\ref{lem:multiplier} now gives
+\begin{equation}\label{eq:global-slope}
+ G_{\va}'(s)<\frac{I_n(\va)}2.
+\end{equation}
+
+To see that \(s\) cannot repeat, suppose \(a_j=a_k=s\) with
+\(j\ne k\). The direction \(\vec d=\vec e_j-\vec e_k\) is zero-sum,
+has squared norm \(2\), and is orthogonal to \(\va\). For
+\(|\epsilon|<s/2\), put
+\[
+ \vec z(\epsilon)=\va+\epsilon\vec d,\qquad
+ \va(\epsilon)=\frac{\vec z(\epsilon)}{\sqrt{1+2\epsilon^2}} .
+\]
+Thus \(\va(\epsilon)\in\M_n\). Rescaling the integration variable
+in \eqref{eq:kernel} gives \(I_n(c\vx)=c^{-1}I_n(\vx)\) for
+\(c>0\) and \(\vx\ne0\), so
+\[
+ I_n(\va(\epsilon))
+ =\sqrt{1+2\epsilon^2}\,I_n(\vec z(\epsilon)).
+\]
+The product of the two changed factors in the denominator of
+\(K_{\vec z(\epsilon)}\) is
+\begin{align*}
+ &(1+(s+\epsilon)^2t^2)(1+(s-\epsilon)^2t^2)\\
+ &\qquad=(1+s^2t^2)^2
+    +2\epsilon^2t^2(1-s^2t^2)+\epsilon^4t^4 .
+\end{align*}
+Let \(\eta_s(\epsilon,t)\) be the sum of the last two terms
+divided by \((1+s^2t^2)^2\). The quotient \(1+\eta_s(\epsilon,t)\)
+of the two products is positive. The elementary inequality
+\((1+u)^{-1}\ge1-u\) for \(u>-1\) therefore gives
+\(K_{\vec z(\epsilon)}(t)\ge K_{\va}(t)(1-\eta_s(\epsilon,t))\).
+Integrating this bound yields
+\[
+ I_n(\vec z(\epsilon))
+ \ge I_n(\va)-2\epsilon^2G_{\va}'(s)-\epsilon^4L_{\va}(s),
+ \qquad
+ L_{\va}(s)=\int_0^\infty\frac{t^4K_{\va}(t)}{(1+s^2t^2)^2}\dd t .
+\]
+Here the coefficient of \(2\epsilon^2\) follows from
+\(\partial_\beta\phi(\beta,t)\) in the proof of
+Lemma~\ref{lem:profile}. The integral defining \(L_{\va}(s)\)
+is finite since its rational factor is bounded by \(s^{-4}\).
+
+By maximality \(I_n(\va)\ge I_n(\va(\epsilon))\).
+Combining the last estimates, subtracting \(I_n(\va)\) and dividing
+by \(\epsilon^2\) gives
+\begin{align*}
+ 0\ge{}&
+  I_n(\va)\frac{\sqrt{1+2\epsilon^2}-1}{\epsilon^2}
+  -2\sqrt{1+2\epsilon^2}\,G_{\va}'(s)\\
+ &-\epsilon^2\sqrt{1+2\epsilon^2}\,L_{\va}(s).
+\end{align*}
+The first difference quotient tends to \(1\), by rationalizing
+the numerator. Letting \(\epsilon\to0\) gives
+\(I_n(\va)\le2G_{\va}'(s)\), in contradiction to
+\eqref{eq:global-slope}. Thus \(s\) occurs only once, and the
+sum constraint determines the negative coordinate.
+\end{proof}
+
+For \(n\ge3\) and \(\tau\ge1\), set
+\begin{equation}\label{eq:family}
+ \begin{split}
+ D_n(\tau)&=\sqrt{n-2+\tau^2+(\tau+n-2)^2},\\
+ \vv_n(\tau)&=\frac{(\underbrace{1,\ldots,1}_{n-2},
+          \tau,-(\tau+n-2))}{D_n(\tau)},\\
+ \sigma_n(\tau)&=I_n(\vv_n(\tau)).
+ \end{split}
+\end{equation}
+Thus \(\vv_n(1)=\vv_n^*\) when \(n\ge3\).
+
+Together with the two-coordinate case, Lemma~\ref{lem:maximum-pair}
+classifies all possible maximizers. In its second configuration,
+put \(\tau=s/r\). The unit norm then gives \(r=D_n(\tau)^{-1}\),
+so the normal belongs, up to the symmetries, to the family
+\eqref{eq:family}.
+
+\section{Comparison of the candidate values}\label{sec:comparison}
+
+Set \(m=n-2\), \(b_n(\tau)=\tau+m\) and
+\(\zeta_n(\tau)=\tau b_n(\tau)\). In this section \(n\ge3\).
+Rescaling the variable in \eqref{eq:kernel} gives
+\begin{equation}\label{eq:scalar}
+ \begin{gathered}
+ \sigma_n(\tau)=D_n(\tau)\int_0^\infty U_n(\tau,t)\dd t,\\
+ U_n(\tau,t)=
+ \frac{1}{(1+t^2)^m(1+\tau^2t^2)(1+b_n(\tau)^2t^2)}.
+ \end{gathered}
+\end{equation}
+The limit of \(\vv_n(\tau)\) at infinity is
+\((\vec e_{n-1}-\vec e_n)/\sqrt2\). Its integral is
+\(p=\pi/(2\sqrt2)\), so \(\lim_{\tau\to\infty}\sigma_n(\tau)=p\).
+
+For \(j=0,2\), let
+\[
+ \begin{gathered}
+ J_{n,j}(\tau)=\int_0^\infty t^j g_n(\tau,t)\dd t,\\
+ g_n(\tau,t)=
+ \frac{t^4}{(1+t^2)^{m+1}(1+\tau^2t^2)^2(1+b_n(\tau)^2t^2)^2}.
+ \end{gathered}
+\]
+Both integrals converge and \(J_{n,0}(\tau)>0\). Define
+\(\Pi_n(\tau)=2m(\tau-1)(b_n(\tau)+1)(2\tau+m)\). The identity
+\begin{equation}\label{eq:scalar-derivative}
+ \sigma_n'(\tau)=\frac{\Pi_n(\tau)}{D_n(\tau)}
+ \left[\zeta_n(\tau)J_{n,2}(\tau)-(m-1)J_{n,0}(\tau)\right]
+\end{equation}
+follows by differentiation in \eqref{eq:scalar}.
+In detail, after multiplying the differentiated integrand by \(D_n(\tau)\),
+the difference
+\[
+ D_n(\tau)^2\partial_\tau U_n(\tau,t)+(2\tau+m)U_n(\tau,t)
+ -(2\tau+m)\partial_t\bigl(tU_n(\tau,t)\bigr)
+\]
+can be factored as follows. For this calculation fix \(\tau\) and
+write \(b=b_n(\tau)\), \(X(t)=1+t^2\), \(Y(t)=1+\tau^2t^2\),
+and \(Z(t)=1+b^2t^2\). Dividing by \(2mt^2U_n(\tau,t)\) for
+\(t>0\), the expression becomes
+\[
+ \frac{\tau+b}{X(t)}
+ -\frac{\tau(b+1)}{Y(t)}
+ +\frac{b(\tau-1)}{Z(t)} .
+\]
+Here the coefficients of \(1/Y(t)\) and \(1/Z(t)\) follow from
+\((\tau+b)\tau-D_n(\tau)^2=-m(b+1)\) and
+\((\tau+b)b-D_n(\tau)^2=m(\tau-1)\), respectively.
+Since \(\tau+b=\tau(b+1)-b(\tau-1)\), the last displayed
+expression equals
+\begin{align*}
+ &\tau(b+1)\left[\frac1{X(t)}-\frac1{Y(t)}\right]
+   -b(\tau-1)\left[\frac1{X(t)}-\frac1{Z(t)}\right]\\
+ &\quad=\frac{t^2(\tau-1)(b+1)}{X(t)Y(t)Z(t)}
+       \bigl[\tau(\tau+1) Z(t)-b(b-1)Y(t)\bigr].
+\end{align*}
+The bracket has constant coefficient \((\tau+b)(1-m)\) and
+coefficient \((\tau+b)\zeta_n(\tau)\) at \(t^2\).
+Restoring \(2mt^2U_n(\tau,t)\) therefore gives
+\(\Pi_n(\tau)[\zeta_n(\tau)t^2-(m-1)]g_n(\tau,t)\).
+
+Differentiation is justified on compact
+parameter intervals by an integrable multiple of \((1+t^2)^{-1}\),
+since the logarithmic \(\tau\)-derivatives of the last two factors
+are bounded there. The total derivative in \(t\) integrates to zero
+because \(tU_n(\tau,t)\) vanishes at both ends. For \(n=3\) the square
+bracket in \eqref{eq:scalar-derivative} is positive, giving
+\(\sigma_3(\tau)<p\) at every finite \(\tau\ge1\).
+
+\begin{lemma}[Two moment bounds]\label{lem:moment}
+For \(n\ge3\) and \(\tau\ge1\),
+\[
+ \zeta_n(\tau)\frac{J_{n,2}(\tau)}{J_{n,0}(\tau)}
+ \le\min\left\{\frac{5\zeta_n(\tau)}{2m+3},\
+                 5+\frac{m^2}{\zeta_n(\tau)}\right\}.
+\]
+\end{lemma}
+
+\begin{proof}
+We use the oppositely ordered case of Chebyshev's integral
+inequality \cite[Section~2.17 and Theorem~236]{HLP}. For the
+application here, it says that multiplying a positive reference
+density \(F(t)\) by a positive nonincreasing weight \(R(t)\) can
+only decrease the mean of \(t^2\). To verify this in the required
+weighted form, let \(Z_F=\int_0^\infty F(t)\dd t\). Then
+\begin{align*}
+ &2 Z_F\int_0^\infty t^2R(t)F(t)\dd t
+   -2\left(\int_0^\infty t^2F(t)\dd t\right)
+      \left(\int_0^\infty R(t)F(t)\dd t\right)\\
+ &\quad=\int_0^\infty\!\int_0^\infty
+         (t^2-u^2)(R(t)-R(u))F(t)F(u)\dd t\dd u\le0.
+\end{align*}
+The weights used below are bounded, and both reference densities
+have a finite second moment, so Fubini's theorem applies.
+Dividing the inequality by
+\(2Z_F\int_0^\infty R(t)F(t)\dd t>0\) gives the comparison of means.
+
+For the first bound, the density \(g_n(\tau,t)\) is the density
+\(t^4(1+t^2)^{-(m+5)}\) multiplied by
+\[
+ \left(\frac{1+t^2}{1+\tau^2t^2}\right)^2
+ \left(\frac{1+t^2}{1+b_n(\tau)^2t^2}\right)^2 ,
+\]
+which is positive and nonincreasing. The second moment under the
+reference density is \(5/(2m+3)\). Indeed,
+\[
+ \frac{\mathrm d}{\mathrm dt}
+ \frac{t^5}{(1+t^2)^{m+4}}
+ =\frac{5t^4-(2m+3)t^6}{(1+t^2)^{m+5}},
+\]
+and the function on the left tends to zero at both endpoints.
+
+For the second bound fix \(\tau\), abbreviate \(\zeta=\zeta_n(\tau)>0\)
+and \(b=b_n(\tau)\), and put \(u=\sqrt\zeta\,t\). The two factors
+with parameters \(\tau,b\) combine after rescaling as
+\[
+ \left(1+\frac{\tau^2u^2}{\zeta}\right)
+ \left(1+\frac{b^2u^2}{\zeta}\right)
+ =1+\left(2+\frac{m^2}{\zeta}\right)u^2+u^4,
+\]
+because \(\zeta=\tau b\) and \(b-\tau=m\). Write
+\(A=2+m^2/\zeta\), \(P_A(u)=1+Au^2+u^4\), and
+\(R_\zeta(u)=(1+u^2/\zeta)^{-(m+1)}\). For each \(j=0,2\) the
+rescaling gives
+\[
+ J_{n,j}(\tau)=
+ \zeta^{-(j+5)/2}\int_0^\infty\frac{u^{j+4}R_\zeta(u)}{P_A(u)^2}\dd u .
+\]
+For \(0\le j\le6\) define the reference moments
+\[
+ M_j(A)=\int_0^\infty\frac{u^j}{P_A(u)^2}\dd u .
+\]
+Since \(R_\zeta\) is positive and nonincreasing, the comparison
+at the beginning of the proof gives
+\[
+ \zeta\,\frac{J_{n,2}(\tau)}{J_{n,0}(\tau)}
+ =\frac{\int_0^\infty u^6 R_\zeta(u) P_A(u)^{-2}\dd u}
+        {\int_0^\infty u^4 R_\zeta(u) P_A(u)^{-2}\dd u}
+ \le\frac{M_6(A)}{M_4(A)} .
+\]
+These reference moments are finite for \(0\le j\le6\), since
+the integrands are \(O(u^j)\) at zero and \(O(u^{j-8})\) at infinity.
+In the substitution \(u=1/v\), the squared denominator becomes
+\(P_A(1/v)^2=v^{-8}P_A(v)^2\). Including the Jacobian yields
+\[
+ M_j(A)=\int_0^\infty \frac{v^{6-j}}{P_A(v)^2}\dd v
+       =M_{6-j}(A).
+\]
+Also
+\[
+ \frac{\mathrm d}{\mathrm du}\frac{u}{P_A(u)}
+ =\frac{1-Au^2-3u^4}{P_A(u)^2}.
+\]
+Since \(u/P_A(u)\) vanishes at both ends of the integration interval,
+integration gives \(M_0(A)=AM_2(A)+3M_4(A)\). Combining this
+with the inversion identities gives
+\[
+ \frac{M_6(A)}{M_4(A)}
+ =\frac{M_0(A)}{M_2(A)}=A+3=5+\frac{m^2}{\zeta}.
+\]
+\end{proof}
+
+We obtain a strict derivative bound for \(n\ge11\) in a form usable
+for stability. Let \(L_m=19(m-1)/20\). For \(m\ge9\), \(L_m-5>0\)
+and
+\begin{equation}\label{eq:overlap}
+ \frac{m^2}{L_m-5}<\frac{L_m(2m+3)}5.
+\end{equation}
+Indeed, multiplying the right side minus the left side by
+\(2000(L_m-5)\) gives the following polynomial, with \(h=m-9\):
+\begin{align*}
+ &19(m-1)(19m-119)(2m+3)-2000m^2\\
+ &\qquad=722h^3+13333h^2+61204h+3984>0 .
+\end{align*}
+Set \(\zeta_* = m^2/(L_m-5)\). When \(\zeta_n(\tau)\le\zeta_*\),
+the first bound of Lemma~\ref{lem:moment} gives
+\[
+ \zeta_n(\tau)\frac{J_{n,2}(\tau)}{J_{n,0}(\tau)}
+ \le\frac{5\zeta_*}{2m+3}<L_m.
+\]
+When \(\zeta_n(\tau)>\zeta_*\), the second bound gives
+\[
+ \zeta_n(\tau)\frac{J_{n,2}(\tau)}{J_{n,0}(\tau)}
+ \le 5+\frac{m^2}{\zeta_n(\tau)}<5+\frac{m^2}{\zeta_*}=L_m.
+\]
+Thus the bracket in \eqref{eq:scalar-derivative} has a uniform
+fractional margin of at least \(1/20\) relative to
+\((m-1)J_{n,0}(\tau)\). Explicitly,
+\begin{equation}\label{eq:margin}
+ (m-1)J_{n,0}(\tau)-\zeta_n(\tau)J_{n,2}(\tau)
+ \ge \frac{m-1}{20}J_{n,0}(\tau).
+\end{equation}
+Equation \eqref{eq:scalar-derivative} thus gives strict decrease for
+\(\tau>1\). Since the limit is \(p\), the value \(\sigma_n(1)\) is
+strictly above \(p\).
+
+For \(4\le n\le10\), Appendix~\ref{sec:certificates} proves that
+\(\sigma_n(\tau)<p\) at every finite \(\tau\ge1\) when \(n=4,5\),
+and that \(\sigma_n(1)>p\) and
+\(\sigma_n(\tau)<\sigma_n(1)\) when \(6\le n\le10\) and \(\tau>1\).
+Together with the reduction in Section~\ref{sec:structure}, these
+comparisons give all maximizers in Theorem~\ref{thm:maximum} for \(n\ge3\).
+For \(n=2\) the constraints force the two-coordinate configuration.
+Substituting \(\tau=1\) into \eqref{eq:scalar} gives the stated maximum
+for \(n\ge6\). This proves Theorem~\ref{thm:maximum}.
+
+\section{Proof of the stability theorem}\label{sec:stability}
+
+\begin{lemma}[Quantitative support]\label{lem:support}
+For \(\va,\vb\in\M_n\),
+\begin{equation}\label{eq:support}
+ I_n(\vb)-I_n(\va)
+ \ge Q_{\va}(\vb)-Q_{\va}(\va)
+     +\frac1{120\ee}\sum_i(b_i^2-a_i^2)^2.
+\end{equation}
+In particular, if \(a_i^2>a_j^2\), then
+\begin{equation}\label{eq:weights}
+ w_{\va,i}-w_{\va,j}\ge\frac{a_i^2-a_j^2}{60\ee}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For fixed \(t\ge0\) put \(r_i(t)=(1+b_i^2t^2)/(1+a_i^2t^2)\).
+The exponential tangent inequality gives
+\[
+ \frac{K_{\vb}(t)}{K_{\va}(t)}
+ \ge1-\sum_i(r_i(t)-1)+\sum_i(r_i(t)-1-\log r_i(t)).
+\]
+The final sum is nonnegative. On \([0,1]\) we have \(r_i(t)\le2\), so
+\[
+ r_i(t)-1-\log r_i(t)
+ \ge(\sqrt{r_i(t)}-1)^2\ge (r_i(t)-1)^2/6.
+\]
+Also \(K_{\va}(t)\ge\exp(-t^2)\ge\ee^{-1}\) and
+\(|r_i(t)-1|\ge t^2|b_i^2-a_i^2|/2\) there. Multiplying by \(K_{\va}(t)\)
+and integrating the linear terms on \([0,\infty)\) and the quantitative
+remainder on \([0,1]\) proves \eqref{eq:support}, since
+\(\int_0^1t^4\dd t=1/5\).
+For \eqref{eq:weights}, let \(\vb\) be obtained by interchanging the
+two coordinates in question. The integral difference vanishes.
+If \(h=a_i^2-a_j^2>0\), then \eqref{eq:support} gives
+\(0\ge-(w_{\va,i}-w_{\va,j})h+2h^2/(120\ee)\).
+\end{proof}
+
+\begin{lemma}[Quantitative reduction to one exceptional coordinate]
+\label{lem:gap-reduction}
+Let \(n\ge6\) and \(\va\in\M_n\). Suppose there exist an index
+\(k\) and a number \(\omega>0\) such that
+\(a_k^2-a_i^2\ge\omega\) for every \(i\ne k\). Then there is a
+\(\vb\in\M_n\) with all coordinates nonzero and exactly one coordinate
+of the opposite sign to the others such that
+\[
+ I_n(\vb)\ge I_n(\va),\qquad
+ \|\va-\vb\|_2^2\le\frac{240\ee}{\omega}\,\delta_n(\va).
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:weights}, the largest weight \(w_{\va,k}\) is unique and
+exceeds each other weight by at least \(\omega/(60\ee)\).
+Let \(\vb\) maximize \(Q_{\va}\) and set \(\lambda=Q_{\va}(\vb)\).
+Equations \eqref{eq:stationarity} and \eqref{eq:weightmargin} give its
+sign pattern and \(\lambda-w_{\va,i}\ge\omega/(120\ee)\) for \(i\ne k\).
+Set \(c=a_k/b_k\) and \(\vec y=\va-c\vb\). Then \(y_k=0\), and the
+stationarity equation gives
+\(\sum_i(w_{\va,i}-\lambda)b_i y_i=0\) by \eqref{eq:cross-term}.
+For clarity, expanding \(a_i=cb_i+y_i\) gives
+\begin{align*}
+ \lambda-Q_{\va}(\va)
+ &=\sum_i(\lambda-w_{\va,i})(cb_i+y_i)^2\\
+ &=c^2\bigl(\lambda-Q_{\va}(\vb)\bigr)
+     +2c\sum_i(\lambda-w_{\va,i})b_i y_i
+     +\sum_i(\lambda-w_{\va,i})y_i^2 .
+\end{align*}
+The first two terms vanish. Since \(y_k=0\), only the nonnegative
+coefficients with \(i\ne k\) contribute, and
+\[
+ \lambda-Q_{\va}(\va)
+ =\sum_i(\lambda-w_{\va,i})y_i^2
+ \ge\frac{\omega}{120\ee}\|\vec y\|_2^2.
+\]
+If \(s=\va\cdot\vb\), we have
+\(\|\vec y\|_2^2=1-s^2+(c-s)^2\). Choosing the sign of \(\vb\) to
+minimize its distance to \(\va\) gives
+\(\|\va-\vb\|_2^2=2(1-|s|)\le2(1-s^2)\).
+Finally \eqref{eq:support} gives
+\[
+ 0\le\lambda-Q_{\va}(\va)\le I_n(\vb)-I_n(\va)\le\delta_n(\va).
+\]
+Combining these inequalities proves the lemma.
+\end{proof}
+
+\begin{lemma}[A dominant coordinate for near-maximizers]\label{lem:dominant}
+If \(n\ge6\), \(\va\in\M_n\) and \(\delta_n(\va)\le\pi/2000\),
+then \(a_k^2>8/15\) for some \(k\).
+\end{lemma}
+
+\begin{proof}
+If every \(a_i^2\le8/15\), then \(\sum_i a_i^4\le8/15\). Expanding
+the product through degree four in \(t\) gives
+\[
+ K_{\va}(t)^{-1}\ge1+t^2+\frac7{30}t^4
+ \ge(1+16t^2/25)(1+9t^2/25).
+\]
+The two terms in the partial-fraction decomposition are
+\(\frac{16}{7}(1+16t^2/25)^{-1}\) and
+\(-\frac97(1+9t^2/25)^{-1}\). Their integrals sum to
+\(\frac{16}{7}\frac{5\pi}{8}-\frac97\frac{5\pi}{6}=5\pi/14\).
+Hence \(I_n(\va)\le5\pi/14\).
+By the exact formula in Appendix~\ref{sec:certificates},
+\(\sigma_6(1)=8135\pi\sqrt{30}/124416\). This is greater than
+\(5\pi/14+\pi/2000\), since the difference of the squares after division
+by \(\pi\) is \(690185051021/1975228416000000>0\).
+Appending zeros to \(\vv_6^*\) preserves feasibility and its integral,
+so \(\Sigma_n\ge\sigma_6(1)>5\pi/14+\pi/2000\). The assumed deficit
+is incompatible with \(I_n(\va)\le5\pi/14\).
+\end{proof}
+
+In particular, under the hypotheses of Lemma~\ref{lem:dominant},
+\(a_k^2>8/15\), and for \(i\ne k\) the unit norm gives
+\[
+ a_k^2-a_i^2\ge 2a_k^2-1>1/15.
+\]
+Lemma~\ref{lem:gap-reduction} with \(\omega=1/15\) supplies a
+full-support vector \(\vb\) with one exceptional sign and
+\begin{equation}\label{eq:near-reduction}
+ I_n(\vb)\ge I_n(\va),\qquad
+ \|\va-\vb\|_2^2\le3600\ee\,\delta_n(\va).
+\end{equation}
+
+\subsection{Compression at a fixed exceptional coordinate}
+
+The normalized two-coordinate variation used for the global
+maximum changes the exceptional coordinate. For stability we need
+to keep that coordinate fixed, so that the comparison preserves
+distance to the aligned extremizer. This requires maximizing on
+a smaller feasible set and treating its boundary.
+
+For \(B>0\), consider the compact set
+\[
+ F_{n,B}=\{\vx\in[0,\infty)^{n-1}:
+       \textstyle\sum_{i<n}x_i=B,\ \sum_{i<n}x_i^2=1-B^2\}.
+\]
+For \(\vx\in F_{n,B}\) we identify \((\vx,-B)\) with its lift
+to \(\M_n\). If \(F_{n,B}\) contains a vector with all coordinates
+positive and \(n\ge3\), expanding the square of the sum gives
+\(B^2>1-B^2\). Cauchy--Schwarz gives \(B^2\le(n-1)(1-B^2)\).
+Thus
+\[
+ \frac12<B^2\le\frac{n-1}{n}.
+\]
+The continuity from Section~\ref{sec:support} guarantees existence
+of a maximum on the lifted set whenever \(F_{n,B}\ne\varnothing\).
+
+Brazitikos and Pandis \cite[Lemmas~5.11--5.14]{BP} use a
+three-coordinate tangent direction in their second-order analysis
+of elementary symmetric polynomials under the same two constraints.
+Here we keep the exceptional coordinate fixed and use explicit
+feasible curves, including one-sided curves that start at a zero
+coordinate. For a triple with sum \(S\) and square sum
+\(T\), prescribe the new third coordinate to be \(q\). The first two
+coordinates must then have sum \(S-q\) and square sum \(T-q^2\).
+Their squared difference is
+\begin{equation}\label{eq:triple-discriminant}
+    2(T-q^2)-(S-q)^2.
+\end{equation}
+When this is nonnegative, their values are half the sum \(S-q\)
+plus or minus half the square root of \eqref{eq:triple-discriminant}.
+We use this both to move off the boundary and to vary an interior
+point while fixing \(-B\).
+
+\begin{lemma}[Exclusion of boundary maximizers]\label{lem:fiber-boundary}
+Suppose \(n\ge3\), \(B>0\), \(B^2>1/2\), and \(F_{n,B}\ne\varnothing\).
+Then every maximizer of \(\vx\mapsto I_n((\vx,-B))\) on \(F_{n,B}\)
+has all its first \(n-1\) coordinates positive.
+\end{lemma}
+
+\begin{proof}
+Let \(\vc=(\vec x^{\,*},-B)\) be a maximizer on the lifted set.
+If a zero coordinate occurs together with distinct positive coordinates
+\(r>s\), we replace the corresponding triple \((r,s,0)\) by
+\[
+ \begin{gathered}
+ \left(\frac{r+s-\epsilon+\sqrt{A_{r,s}(\epsilon)}}2,\
+       \frac{r+s-\epsilon-\sqrt{A_{r,s}(\epsilon)}}2,\
+       \epsilon\right),\\
+ A_{r,s}(\epsilon)=(r-s)^2+2(r+s)\epsilon-3\epsilon^2 .
+ \end{gathered}
+\]
+This preserves the sum and square sum of the triple, and stays
+nonnegative for small positive \(\epsilon\). If \(p,q\) are the indices
+of \(r,s\), the first two velocities at zero are
+\[
+ \frac12\left(-1+\frac{r+s}{r-s}\right)=\frac{s}{r-s},
+ \qquad
+ \frac12\left(-1-\frac{r+s}{r-s}\right)=-\frac{r}{r-s}.
+\]
+The new coordinate at the zero position contributes only a term
+of order \(\epsilon^2\) to \(Q_{\vc}\). The right derivative of
+\(Q_{\vc}\) along the curve at zero
+is \(2rs(w_{\vc,p}-w_{\vc,q})/(r-s)>0\) by \eqref{eq:weights}.
+This contradicts \eqref{eq:support} and maximality.
+
+If a zero coordinate occurs and all the positive coordinates equal
+\(r>0\), then at least two are positive because \(B^2>1/2\).
+Choose a triple \((r,r,0)\) at indices \(p,q,j\), respectively. For
+\(0<\epsilon\le r/4\) replace the triple by
+\[
+ (u_r(\epsilon)+d_r(\epsilon),u_r(\epsilon)-d_r(\epsilon),\epsilon),
+ \quad
+ u_r(\epsilon)=r-\epsilon/2,\quad
+ d_r(\epsilon)=\sqrt{r\epsilon-3\epsilon^2/4}.
+\]
+The sum and square sum are unchanged. The new coordinates are positive
+since \(u_r(\epsilon)\ge7r/8\) and \(d_r(\epsilon)\le r/2\).
+Write \(\vc_\epsilon\) for the modified vector. Since
+\(w_{\vc,p}=w_{\vc,q}\),
+\[
+ Q_{\vc}(\vc_\epsilon)-Q_{\vc}(\vc)
+   =-(w_{\vc,p}-w_{\vc,j})\epsilon^2.
+\]
+The changes in the two old squares differ by \(4u_r(\epsilon)d_r(\epsilon)\),
+so the sum of their squared changes is at least
+\(8u_r(\epsilon)^2d_r(\epsilon)^2\ge r^3\epsilon\). The positive
+linear term arising from \eqref{eq:support} therefore dominates the
+quadratic loss for small \(\epsilon>0\), a contradiction.
+Indeed \(d_r(\epsilon)^2\ge r\epsilon/2\), and
+\eqref{eq:support} gives the explicit bound
+\[
+ I_n(\vc_\epsilon)-I_n(\vc)
+ \ge \epsilon\left(\frac{r^3}{120\ee}
+             -(w_{\vc,p}-w_{\vc,j})\epsilon\right).
+\]
+Since \(w_{\vc,p}>w_{\vc,j}\), the expression is strictly positive
+whenever \(\epsilon\) is below both \(r/4\) and
+\(r^3/[120\ee(w_{\vc,p}-w_{\vc,j})]\).
+The two cases cover any boundary point because the positive entries
+are either all equal or include two distinct values.
+\end{proof}
+
+\begin{lemma}[Structure of interior maximizers]\label{lem:fiber-interior}
+Let \(n\ge3\). If \(\vc=(\vec x^{\,*},-B)\) maximizes \(I_n\)
+on the lifts of \(F_{n,B}\) and \(x_i^*>0\) for all \(i<n\),
+then the first \(n-1\) coordinates are a permutation of
+\((r,\ldots,r,s)\), where \(0<r\le s\).
+\end{lemma}
+
+\begin{proof}
+If the positive entries are equal, set \(r=s\). Otherwise the
+gradients \((1,\ldots,1)\) and \(2\vec x^{\,*}\) of the two
+constraints in \(\R^{n-1}\) are linearly independent. The
+Lagrange multiplier equations give numbers \(\mu,\nu\) such that
+\[
+ \partial_{a_i}I_n(\vc)=-2G_{\vc}(c_i)=2\mu c_i+2\nu
+ \qquad (i<n).
+\]
+Thus \(f_{\vc,\mu}(c_i)=-\nu\) for every \(i<n\). If three
+distinct positive entries \(r_1<r_2<r_3\) occurred, strict
+concavity from Lemma~\ref{lem:profile} would make
+\(f_{\vc,\mu}(r_2)\) strictly greater than the linear interpolation
+between \(f_{\vc,\mu}(r_1)\) and \(f_{\vc,\mu}(r_3)\), contrary
+to these equal values. Therefore there are exactly two different
+positive entries \(r<s\). By Rolle's theorem there is
+\(\xi\in(r,s)\) with \(f_{\vc,\mu}'(\xi)=0\). The strictly
+negative second derivative gives
+\begin{equation}\label{eq:upper-slope}
+ f_{\vc,\mu}'(s)<0.
+\end{equation}
+
+Zhang \cite[Lemma~10]{Zhang} uses a related two-step argument for
+power sums. The shape of the stationarity function allows at most
+two magnitudes, and a variation that fixes the exceptional
+coordinate rules out repetition of the larger magnitude. In our
+case the second variation is governed by the derivative of the
+integral profile \(f_{\vc,\mu}\), whose sign was established in
+\eqref{eq:upper-slope}.
+
+If \(s\) appeared twice, choose a triple \((s,r,s)\) and replace it by
+\[
+ \begin{gathered}
+ \left(\frac{r+s-\epsilon+\sqrt{B_{r,s}(\epsilon)}}2,\
+       \frac{r+s-\epsilon-\sqrt{B_{r,s}(\epsilon)}}2,\
+       s+\epsilon\right),\\
+ B_{r,s}(\epsilon)=(s-r)^2+2(r-s)\epsilon-3\epsilon^2 .
+ \end{gathered}
+\]
+For small \(|\epsilon|\) the coordinates remain positive, and their
+sum and square sum are constant. The velocity on the triple is
+\((-1,0,1)\) at zero. For the two indices \(p,q\) where the selected
+coordinates equal \(s\), the kernel derivatives give
+\[
+ \partial_{a_p}^2 I_n(\vc)-\partial_{a_p}\partial_{a_q}I_n(\vc)
+ =-2G_{\vc}'(s).
+\]
+Indeed the difference of the integrands is
+\(-2t^2(1-s^2t^2)K_{\vc}(t)/(1+s^2t^2)^2\).
+Let \(\vec c(\epsilon)\) be the resulting curve. Its acceleration
+satisfies \(\sum_{i<n}c_i''(0)=0\) and
+\(\sum_{i<n}c_i c_i''(0)=-2\), by twice differentiating the
+constraints. The Hessian contribution to the second derivative is
+\(-4G_{\vc}'(s)\), because the two diagonal entries at \(p,q\) are
+equal and the two nonzero velocities are opposite.
+The acceleration contribution is
+\[
+ \sum_{i<n}\partial_{a_i} I_n(\vc)c_i''(0)
+ =2\mu\sum_{i<n}c_i c_i''(0)+2\nu\sum_{i<n}c_i''(0)=-4\mu.
+\]
+Thus the second derivative of \(I_n(\vec c(\epsilon))\) at
+zero is \(-4f_{\vc,\mu}'(s)>0\).
+This contradicts maximality.
+Thus \(s\) occurs once, as claimed.
+\end{proof}
+
+\begin{lemma}[Maximization at a fixed exceptional coordinate]\label{lem:fiber}
+Let \(n\ge3\) and \(\vb=(b_1,\ldots,b_{n-1},-B)\in\M_n\) with
+\(b_i>0\) for \(1\le i<n\). There is a permutation \(\vc\) of
+\(\vv_n(\tau)\) for some \(\tau\ge1\), with last coordinate \(-B\), such
+that \(I_n(\vc)\ge I_n(\vb)\). Every maximum over the nonnegative
+choices of the first \(n-1\) coordinates with last coordinate \(-B\)
+has this form. Moreover,
+\begin{equation}\label{eq:preserve}
+ \|\vb-\vv_n^*\|_2^2=\|\vc-\vv_n^*\|_2^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The given \(\vb\) makes \(F_{n,B}\) nonempty and gives \(B^2>1/2\).
+Choose any maximizer \(\vc\) over the lifts of \(F_{n,B}\).
+By Lemmas~\ref{lem:fiber-boundary} and \ref{lem:fiber-interior}, the first \(n-1\) coordinates are a permutation
+of \((r,\ldots,r,s)\) with \(0<r\le s\).
+Putting \(\tau=s/r\), the unit norm gives \(r=D_n(\tau)^{-1}\)
+and the coordinate sum gives \(B=(n-2)r+s\).
+Finally \(\vb\cdot\vv_n^*=\vc\cdot\vv_n^*=nB/\sqrt{n(n-1)}\).
+As all three vectors have norm one, this proves \eqref{eq:preserve}.
+\end{proof}
+
+\begin{lemma}[Uniform estimate on the parameter interval]
+\label{lem:scalar-uniform}
+For \(n\ge6\) and \(\tau\ge1\), put
+\(\rho_n(\tau)=(\tau-1)^2/D_n(\tau)^2\). Then
+\[
+ \sigma_n(1)-\sigma_n(\tau)\ge\frac{\rho_n(\tau)}{128000\ee}.
+\]
+\end{lemma}
+
+\begin{proof}
+For \(6\le n\le10\) the exact certificate in
+Appendix~\ref{sec:certificates} gives
+\[
+ \tau^2\bigl(\sigma_n(1)^2-\sigma_n(\tau)^2\bigr)
+ \ge\frac{\pi^2}{512}(\tau-1)^2.
+\]
+The sum of the two values is at most \(\pi\), by the unit-sphere
+kernel bound, and \(D_n(\tau)^2\ge\tau^2\). Dividing by the sum
+and comparing denominators yields a lower bound
+\((\pi/512)\rho_n(\tau)\), which suffices.
+
+Let \(n\ge11\). On \(0\le t\le1/b_n(\tau)\), the last two denominator
+factors of \(g_n(\tau,t)\) are at most \(4\) each, and the first is at
+most \(\exp((m+1)t^2)\le\ee\). Hence
+\[
+ J_{n,0}(\tau)\ge\frac1{80\ee\, b_n(\tau)^5}.
+\]
+Using \eqref{eq:margin} in \eqref{eq:scalar-derivative}, together with
+\(\Pi_n(\tau)\ge2m b_n(\tau)^2(\tau-1)\),
+\(D_n(\tau)^{-1}\ge b_n(\tau)/D_n(\tau)^2\) and
+\((m-1)/20\ge m/40\), yields
+\[
+ -\sigma_n'(\tau)\ge
+ \frac{m^2(\tau-1)}{1600\ee\,D_n(\tau)^2 b_n(\tau)^2}.
+\]
+Since
+\[
+ \rho_n'(\tau)=\frac{2(m+2)b_n(\tau)(\tau-1)}{D_n(\tau)^4},
+\]
+the bound \((m+2)b_n(\tau)\le4m^2\) on \([1,m]\) and
+\(b_n(\tau)^2\le D_n(\tau)^2\) give
+\begin{align*}
+ \frac{\rho_n'(\tau)}{12800\ee}
+ &=\frac{(m+2)b_n(\tau)(\tau-1)}{6400\ee D_n(\tau)^4}\\
+ &\le\frac{m^2(\tau-1)}{1600\ee D_n(\tau)^4}
+ \le-\sigma_n'(\tau)
+ \qquad (1\le\tau\le m).
+\end{align*}
+Integration from \(1\) gives the desired estimate on \([1,m]\)
+with the stronger denominator \(12800\ee\).
+For \(\tau>m\) use the monotonicity of \(\sigma_n\) from
+\eqref{eq:margin}. The explicit formula gives
+\(\rho_n(m)=(m-1)^2/(5m^2+m)\ge1/10\) for \(m\ge9\), and
+\(\rho_n(\tau)\le1\). The first inequality follows on writing
+\(h=m-9\), since
+\[
+ 10(m-1)^2-(5m^2+m)=5h^2+69h+226>0.
+\]
+The second follows from \((\tau-1)^2\le\tau^2\le D_n(\tau)^2\).
+Therefore
+\(\sigma_n(1)-\sigma_n(\tau)\ge 1/(128000\ee)\) on this last interval.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stability}]
+Write \(L_n(\tau)=\vv_n(\tau)\cdot\vv_n^*\). Direct calculation gives
+\[
+ L_n(\tau)=\frac{n b_n(\tau)}{\sqrt{n(n-1)}D_n(\tau)},\qquad
+ 1-L_n(\tau)^2=\frac{n-2}{n-1}\rho_n(\tau).
+\]
+For the first identity the numerator in the inner product is the
+positive-coordinate sum \(b_n(\tau)\) plus \((n-1)b_n(\tau)\).
+For the second, with \(m=n-2\), the difference of numerators is
+\[
+ (m+1)D_n(\tau)^2-(m+2)b_n(\tau)^2=m(\tau-1)^2 .
+\]
+Since \(0<L_n(\tau)\le1\), the squared distance of the two unit
+vectors is \(2(1-L_n(\tau))\le2\rho_n(\tau)\). Hence
+Lemma~\ref{lem:scalar-uniform} gives
+\[
+ \sigma_n(1)-\sigma_n(\tau)
+ \ge\frac{\|\vv_n(\tau)-\vv_n^*\|_2^2}{256000\ee}.
+\]
+For any full-support vector \(\vb\) with one exceptional coordinate,
+apply Lemma~\ref{lem:fiber}, permitting permutation and overall sign
+change. It yields \(\vc\) with \(I_n(\vc)\ge I_n(\vb)\) and an
+aligned \(\vv\in\E_n\) with
+\(\|\vb-\vv\|_2^2=\|\vc-\vv\|_2^2\). The estimate just proved gives
+\(\|\vb-\vv\|_2^2\le256000\ee\,\delta_n(\vb)\).
+
+If \(\delta_n(\va)\le\pi/2000\), take \(\vb\) from
+\eqref{eq:near-reduction}. In particular \(\delta_n(\vb)\le
+\delta_n(\va)\). By the triangle inequality,
+\[
+ \dist(\va,\E_n)^2
+ \le2\|\va-\vb\|_2^2+2\|\vb-\vv\|_2^2
+ \le519200\ee\,\delta_n(\va).
+\]
+If \(\delta_n(\va)>\pi/2000\), the squared distance is at most \(4\),
+which is less than \(519200\ee\,\delta_n(\va)\). This completes the proof.
+\end{proof}
+
+Equivalently, if \(I_n(\va)\ge\Sigma_n-\eta\) with \(\eta\ge0\),
+there exists a maximizing normal \(\vv\in\E_n\) such that
+\(\|\va-\vv\|_2\le\sqrt{519200\ee\,\eta}\). For the unnormalized
+section volume set \(V_n^{\max}=2^n\Sigma_n/[\pi(n-1)!]\).
+The geometric form of the estimate is
+\[
+ V_n^{\max}-\vol_{n-1}(B_1^n\cap\va^\perp)
+ \ge\frac{2^n}{519200\ee\,\pi(n-1)!}\dist(\va,\E_n)^2 .
+\]
+
+\subsection{Distance to the maximizing set and the quadratic order}
+
+For \(n\ge6\), let \(\vv_{n,k}^*\) be the representative whose
+exceptional coordinate is negative and occurs at \(k\). The zero-sum
+constraint gives
+\[
+ \va\cdot\vv_{n,k}^*
+ =\frac{\sum_{i\ne k}a_i-(n-1)a_k}{\sqrt{n(n-1)}}
+ =-\sqrt{\frac{n}{n-1}}\,a_k.
+\]
+Since \(\E_n\) also includes the negatives of these normals,
+\begin{equation}\label{eq:orbit-distance}
+ \dist(\va,\E_n)^2
+ =2\left(1-\sqrt{\frac{n}{n-1}}\max_{1\le k\le n}|a_k|\right).
+\end{equation}
+In particular, the aligned normal in Lemma~\ref{lem:fiber} is a
+nearest maximizer, because \(B=\sum_{i<n}b_i\) is larger than each
+\(b_i\). The fixed-coordinate compression preserves the largest
+absolute coordinate and hence preserves the distance to the
+whole maximizing set.
+
+The following calculation identifies the second-order deficit in
+each fixed dimension.
+
+\begin{proposition}\label{prop:local}
+Fix \(n\ge6\) and \(r_n=1/\sqrt{n(n-1)}\). As
+\(\va\in\M_n\setminus\E_n\) tends to \(\vv_n^*\),
+\[
+ \frac{\delta_n(\va)}{\dist(\va,\E_n)^2}
+ \longrightarrow G_{\vv_n^*}'(r_n)-\frac{\Sigma_n}{2}.
+\]
+The limit is strictly positive. The exponent \(2\) in
+Theorem~\ref{thm:stability} cannot be decreased even at fixed dimension.
+\end{proposition}
+
+\begin{proof}
+The tangent space is defined by \(\sum_i y_i=0\) and
+\(\vec y\cdot\vv_n^*=0\), or equivalently by \(y_n=0\) and
+\(\sum_{i<n}y_i=0\). A local parametrization of the feasible sphere is
+\[
+ \va(\vec y)=\frac{\vv_n^*+\vec y}{\sqrt{1+\|\vec y\|_2^2}} .
+\]
+Indeed, when \(\va\cdot\vv_n^*>0\), the inverse is
+\(\vec y=\va/(\va\cdot\vv_n^*)-\vv_n^*\).
+Because \(\E_n\) is finite, the nearest maximizing normal for
+\(\va\) sufficiently close to \(\vv_n^*\) is \(\vv_n^*\) itself.
+It follows that
+\[
+ \dist(\va(\vec y),\E_n)^2
+ =2\left(1-(1+\|\vec y\|_2^2)^{-1/2}\right)
+ =\|\vec y\|_2^2+O(\|\vec y\|_2^4).
+\]
+
+By permutation symmetry the gradient of \(I_n\) has equal entries
+in its first \(n-1\) positions at \(\vv_n^*\). It therefore pairs
+to zero with every tangent vector. The Hessian on those positions
+has constant diagonal \(d\) and constant off-diagonal \(o\).
+The kernel derivative calculation in Lemma~\ref{lem:fiber-interior} gives
+\(d-o=-2G_{\vv_n^*}'(r_n)\), so the Hessian contributes
+\[
+ \vec y^{\,T}\nabla^2 I_n(\vv_n^*)\vec y
+ =(d-o)\sum_{i<n}y_i^2+o\left(\sum_{i<n}y_i\right)^2
+ =-2G_{\vv_n^*}'(r_n)\|\vec y\|_2^2.
+\]
+The ambient \(C^2\) regularity established in
+Section~\ref{sec:structure} allows Taylor expansion. Also \(I_n(c\vx)=c^{-1}I_n(\vx)\) for
+\(c>0\) by rescaling the integration variable. Consequently
+\begin{align*}
+ I_n(\va(\vec y))
+ &=\sqrt{1+\|\vec y\|_2^2}\,I_n(\vv_n^*+\vec y)\\
+ &=\Sigma_n+
+  \left(\frac{\Sigma_n}{2}-G_{\vv_n^*}'(r_n)\right)
+  \|\vec y\|_2^2+o(\|\vec y\|_2^2).
+\end{align*}
+Dividing the deficit by the distance squared proves the limit.
+Theorem~\ref{thm:stability} bounds the limit below by
+\(1/(519200\ee)\). For an exponent \(\alpha<2\), let
+\(\vec y=s\vec y_0\) with nonzero tangent vector \(\vec y_0\)
+and let \(s\to0\). The ratio of the deficit to
+\(\dist(\va(\vec y),\E_n)^\alpha\) tends to zero, ruling out
+a positive lower-bound constant for such an exponent.
+\end{proof}
+
+\appendix
+\section{Exact polynomial comparisons}\label{sec:certificates}
+
+For integers \(j\ge1\) and \(\beta\ge1\), define
+\[
+ \begin{gathered}
+ B_j=\int_0^\infty(1+t^2)^{-j}\dd t,\quad b_j=2B_j/\pi,\\
+ H_j(\beta)=\int_0^\infty
+    \frac{\dd t}{(1+\beta^2t^2)(1+t^2)^j}.
+ \end{gathered}
+\]
+Integration of \((t/(1+t^2)^j)'\) gives
+\(b_{j+1}=(2j-1)b_j/(2j)\) and \(b_1=1\).
+Partial fractions give \(H_1(\beta)=\pi/[2(\beta+1)]\), and the
+identity \(\beta^2(1+t^2)-(1+\beta^2t^2)=\beta^2-1\) gives
+\[
+ (\beta^2-1)H_{j+1}(\beta)=\beta^2H_j(\beta)-B_{j+1}.
+\]
+Define \(h_1(\beta)=1\), and recursively set
+\begin{equation}\label{eq:recurrence}
+ (\beta-1)h_{j+1}(\beta)
+ =\beta^2 h_j(\beta)-b_{j+1}(\beta+1)^j .
+\end{equation}
+To see that the recursion gives polynomials, assume
+\(H_j(\beta)=(\pi/2)h_j(\beta)/(\beta+1)^j\).
+The right side of \eqref{eq:recurrence} equals
+\((2/\pi)(\beta+1)^j(\beta^2-1)H_{j+1}(\beta)\) for \(\beta>1\).
+This tends to zero as \(\beta\downarrow1\), since
+\(H_{j+1}(\beta)\le B_{j+2}\). Thus \(\beta-1\) divides the numerator
+in \(\Q[\beta]\), and the formula for \(H_{j+1}\) follows first for
+\(\beta>1\), then at \(\beta=1\) by dominated convergence.
+
+For reproducibility, the entries in the last column of
+Table~\ref{tab:recurrence} are the coefficients of \(d_jh_j\) in
+increasing degree.
+\begin{table}[ht]
+\centering
+\caption{Output of the rational recurrence.}
+\label{tab:recurrence}
+\small
+\begin{tabular}{@{}rrl@{}}
+\toprule
+\(j\)&\(d_j\)&Integer coefficients\\
+\midrule
+1&1&\(1\)\\
+2&2&\(1,2\)\\
+3&8&\(3,9,8\)\\
+4&16&\(5,20,29,16\)\\
+5&128&\(35,175,345,325,128\)\\
+6&256&\(63,378,938,1218,843,256\)\\
+7&1024&\(231,1617,4830,7938,7651,4165,1024\)\\
+8&2048&\(429,3432,11979,23760,29115,22248,9949,2048\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+The polynomial division in \eqref{eq:recurrence} can be done by
+descending coefficients. If the numerator is
+\(\sum_{k=0}^{j+1}u_k\beta^k\) and \(v_k\) is the coefficient of
+\(\beta^k\) in \(h_{j+1}\), start with \(v_j=u_{j+1}\) and set
+\[
+ v_{k-1}=u_k+v_k\qquad(k=j,\ldots,1).
+\]
+The remainder is \(u_0+v_0\). For instance, \(b_4=5/16\) and the
+numerator for \(h_4\) is
+\((16\beta^4+13\beta^3-9\beta^2-15\beta-5)/16\).
+This gives \(h_4(\beta)=(16\beta^3+29\beta^2+20\beta+5)/16\).
+Evaluation at \(1\) also gives \(h_j(1)=2^j b_{j+1}\), since
+\(H_j(1)=B_{j+1}\).
+
+Splitting the two parameter factors in \eqref{eq:scalar} by partial
+fractions gives, for \(m=n-2\),
+\begin{align*}
+ N_n(\tau)&=b_n(\tau)^2 h_m(b_n(\tau))(\tau+1)^m
+           -\tau^2 h_m(\tau)(b_n(\tau)+1)^m,\\
+ Q_n(\tau)&=m(2\tau+m)(b_n(\tau)+1)^m(\tau+1)^m,\\
+ \sigma_n(\tau)&=\frac{\pi}{2}\frac{D_n(\tau)N_n(\tau)}{Q_n(\tau)}.
+\end{align*}
+In particular \(Q_n(\tau)>0\) for \(\tau\ge1\).
+For \(n=6\), this gives \(N_6(1)=65080\) and \(Q_6(1)=497664\),
+hence the value used in Lemma~\ref{lem:dominant}.
+
+For \(4\le n\le10\), put \(E_n=n(n-1)[N_n(1)/Q_n(1)]^2\),
+so that \(E_n=(2\sigma_n(1)/\pi)^2\). Set \(T_n=1/2\) for \(n=4,5\)
+and \(T_n=E_n\) for \(6\le n\le10\), and define
+\[
+ \Delta_n(\tau)=T_nQ_n(\tau)^2-D_n(\tau)^2N_n(\tau)^2 .
+\]
+Table~\ref{tab:max} records the exact endpoint comparisons and the
+coefficient signs of \(\Delta_n(1+z)\). For each row all coefficients
+from the first nonzero degree through the degree of the polynomial
+are strictly positive. Consequently \(\Delta_n(1+z)>0\) for
+\(z\ge0\) when \(n=4,5\), and for \(z>0\) when \(6\le n\le10\).
+To relate this sign check to section volumes, define
+\(\sigma_n^{\mathrm{end}}=(\pi/2)\sqrt{T_n}\). The rational integral
+formula above gives the exact identity
+\[
+ \bigl(\sigma_n^{\mathrm{end}}\bigr)^2-\sigma_n(\tau)^2
+ =\frac{\pi^2}{4}\frac{\Delta_n(\tau)}{Q_n(\tau)^2}.
+\]
+The left side has the same sign as
+\(\sigma_n^{\mathrm{end}}-\sigma_n(\tau)\), since both endpoint and
+parameter values are positive. For \(n=4,5\) the endpoint value
+here is \(p\). For \(6\le n\le10\) it is \(\sigma_n(1)\), which
+exceeds \(p\) by the sign of \(E_n-1/2\) in Table~\ref{tab:max}.
+
+The shifted polynomials can be built directly from
+\begin{align*}
+ D_n(1+z)^2 &= n(n-1)+2nz+2z^2,\\
+ Q_n(1+z) &= (n-2)(n+2z)(n+z)^{n-2}(2+z)^{n-2}.
+\end{align*}
+For a polynomial \(\sum_{j=0}^d p_j\tau^j\), the coefficient at
+\(z^k\) after substitution is \(\sum_{j=k}^d\binom jk p_j\).
+Products are then computed by finite convolution. For example, the
+first row of Table~\ref{tab:max} is obtained from
+\begin{align*}
+ \Delta_4(1+z)={}&6224+24896z+44040z^2+44336z^3\\
+ &+27384z^4+10496z^5+2416z^6+304z^7+16z^8 .
+\end{align*}
+Its constant coefficient already gives strict positivity at zero.
+In dimensions \(6\le n\le10\), the choice \(T_n=E_n\) gives
+\(\Delta_n(1)=0\), and the zero linear coefficient is consistent
+with \(\sigma_n'(1)=0\) in \eqref{eq:scalar-derivative}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact endpoint differences and coefficients of \(\Delta_n(1+z)\).}
+\label{tab:max}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}rcrr@{}}
+\toprule
+\(n\)&\(E_n-\tfrac12\)&Degree&First nonzero degree\\
+\midrule
+4&\(\frac{-389}{16384}\)&8&0\\
+5&\(\frac{-25671}{5000000}\)&12&0\\
+6&\(\frac{8404853}{644972544}\)&18&2\\
+7&\(\frac{1924779387611}{64793042714624}\)&22&2\\
+8&\(\frac{100890627170063}{2251799813685248}\)&26&2\\
+9&\(\frac{6310843160645696233}{107946249863639334912}\)&30&2\\
+10&\(\frac{116097104130938445121}{1638400000000000000000}\)&34&2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For stability define, for each \(6\le n\le10\),
+\[
+ C_n(z)=(1+z)^2\Delta_n(1+z)-\frac{z^2Q_n(1+z)^2}{128}.
+\]
+The constant and linear coefficients vanish. Table~\ref{tab:stab}
+reports the degree of \(C_n(z)/z^2\), the least common denominator
+\(\ell_n\) of its coefficients, and the least integer coefficient
+after multiplication by \(\ell_n\). The minima include every degree
+from zero through the stated degree.
+
+More explicitly, let \(A_{n,k}\) be the coefficient of \(z^k\)
+in \(\Delta_n(1+z)\) and let \(B_{n,k}\) be the coefficient of \(z^k\)
+in \(Q_n(1+z)^2\). Extend each coefficient list by zero outside its
+range. The coefficient of \(z^k\) in \(C_n(z)/z^2\) is
+\begin{equation}\label{eq:certificate-coefficients}
+ A_{n,k+2}+2A_{n,k+1}+A_{n,k}-B_{n,k}/128.
+\end{equation}
+For \(n=6\) the constant coefficient is
+\[
+ \frac{6142510720}{3}-\frac{497664^2}{128}=\frac{337757824}{3}.
+\]
+At degree \(18\) the coefficient is
+\(8404853/10077696-8^2/128=3366005/10077696\).
+The same rule checks every intermediate coefficient. In this row
+the least integer coefficient occurs at the highest degree.
+
+\begin{table}[ht]
+\centering
+\caption{Certificates for \(C_n(z)/z^2\).}
+\label{tab:stab}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(n\)&Degree&\(\ell_n\)&Least integer coefficient\\
+\midrule
+6&18&10077696&3366005\\
+7&22&64793042714624&141858374140300\\
+8&26&140737488355328&749685970130823\\
+9&30&107946249863639334912&1071632564382858730084\\
+10&34&6400000000000000000&103297104130938445121\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+It follows that \(C_n(z)\ge0\) on \(z\ge0\). Substituting
+\(z=\tau-1\), dividing by \(Q_n(\tau)^2\) and multiplying by
+\(\pi^2/4\) gives the squared gap bound used in
+Lemma~\ref{lem:scalar-uniform}. Both tables can be reproduced by
+polynomial division by \(\beta-1\) in \eqref{eq:recurrence},
+substitution of \(\tau=1+z\), and exact rational coefficient
+arithmetic. The accompanying script carries out those steps and
+checks the coefficients and the tabulated values.
+
+\section*{Data Access Statement}
+The accompanying files contain the exact rational verification script
+and the coefficient lists for the finite polynomial comparisons.
+
+\begin{thebibliography}{9}
+\bibitem{BP}
+S. Brazitikos and C. Pandis, Restricted hyperplane sections of the
+cross-polytope and the simplex, \emph{J. Lond. Math. Soc.} (2)
+\textbf{114} (2026), e70753.
+\href{https://doi.org/10.1112/jlms.70753}{doi:10.1112/jlms.70753}.
+
+\bibitem{CNT}
+G. Chasapis, P. Nayar and T. Tkocz, Slicing \(\ell_p\)-balls reloaded:
+stability, planar sections in \(\ell_1\), \emph{Ann. Probab.}
+\textbf{50} (2022), 2344--2372.
+
+\bibitem{HLP}
+G. H. Hardy, J. E. Littlewood and G. P\'olya, \emph{Inequalities},
+2nd ed., Cambridge University Press, Cambridge, 1952.
+
+\bibitem{Koldobsky}
+A. Koldobsky, An application of the Fourier transform to sections
+of star bodies, \emph{Israel J. Math.} \textbf{106} (1998), 157--164.
+\href{https://doi.org/10.1007/BF02773465}{doi:10.1007/BF02773465}.
+
+\bibitem{MP}
+M. Meyer and A. Pajor, Sections of the unit ball of \(\ell_p^n\),
+\emph{J. Funct. Anal.} \textbf{80} (1988), 109--123.
+
+\bibitem{MTTT}
+S. Myroshnychenko, C. Tang, K. Tatarko and T. Tkocz, Stability of simplex
+slicing, \emph{Discrete Comput. Geom.} \textbf{76} (2026), 491--507.
+\href{https://doi.org/10.1007/s00454-025-00758-x}
+{doi:10.1007/s00454-025-00758-x}.
+
+\bibitem{NT}
+P. Nayar and T. Tkocz, Extremal sections and projections of certain
+convex bodies: a survey, in \emph{Harmonic Analysis and Convexity}
+(A. Koldobsky and A. Volberg, eds.), De Gruyter, Berlin, 2023, 343--390.
+\href{https://doi.org/10.1515/9783110775389-008}
+{doi:10.1515/9783110775389-008}.
+
+\bibitem{Zhang}
+H. Zhang, Proof of the Holevo--Utkin conjecture on sharp \(\ell_p\)
+norms for zero-sum vectors, preprint,
+\href{https://arxiv.org/abs/2605.05243v2}{arXiv:2605.05243v2}, 2026.
+\end{thebibliography}
+
+\end{document}
+
