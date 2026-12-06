@@ -10,6 +10,8 @@ The manuscript's **AI Declaration** describes how OpenAI GPT-6.2 Sol and GPT-6.1
 
 ## Review and feedback
 
+Journal submission is currently on hold. We are sharing this draft and its verification materials so readers can independently check the proofs and computations, flag gaps, and build on any results they verify. We welcome feedback and aim to record corrections and verification results here.
+
 Please use this repository's Issues tab to report a proof gap, a mismatch between the manuscript and Lean, or an exact computation that fails to reproduce. Include the draft version, theorem or equation number, and the step in question. Two places where we would particularly welcome scrutiny are the reduction to candidate maximizing directions and the dimension-independent bound in the stability theorem.
 
 ## Reproduce the checks
