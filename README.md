@@ -41,6 +41,8 @@ lake env lean Audit.lean
 
 The Lean toolchain and mathlib revision are pinned. The geometric statements are in [SectionGeometricTheorems.lean](lean/SectionProof/SectionGeometricTheorems.lean): `geometric_section_maximum` and `geometric_maximum_attained` give the maximum for dimensions at least two, `geometric_equality_iff_orbit` gives the equality cases, and `normalized_geometric_uniform_stability` states the stability estimate for dimensions at least six. [Audit.lean](lean/Audit.lean) prints the axiom dependencies of the results.
 
+**Verification status.** The Lean proof and audit sources in this repository match the sources used in the earlier axiom audit, which checked 513 declarations. A clean build from this GitHub checkout has yet to be verified.
+
 ## Citation
 
 Zhaoli Wang and Lingbo Wang, *Maximal restricted sections of the cross-polytope and their stability*, research draft v0.1, 6 December 2026.
